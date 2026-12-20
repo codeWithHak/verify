@@ -1,0 +1,10 @@
+# Add this job to the repo's pull request workflow. A change above low risk needs an evidence report and a saved
+# review (.verify/check-evidence.mjs). It warns while modes.evidence is "observe" and fails once it is "enforce".
+  evidence:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node .verify/check-evidence.mjs "origin/${{ github.base_ref }}"

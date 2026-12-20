@@ -1,0 +1,10 @@
+{
+  "name": "verify-loop",
+  "displayName": "Verify loop",
+  "version": "0.1.0",
+  "description": "A verification loop for coding agents: blocking hooks, risk tiers, done contracts, evidence reports, a fresh-context reviewer, and a setup skill that fits it to a repo. Built to sit on top of pstack.",
+  "author": { "name": "codeWithHak" },
+  "repository": "https://github.com/codeWithHak/verify-loop",
+  "license": "MIT",
+  "keywords": ["verification", "review", "hooks", "testing"]
+}

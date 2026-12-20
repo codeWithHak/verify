@@ -1,0 +1,4 @@
+# Verification loop: per-session state, the hook log and the manual unlock
+.verify/state/
+.verify/log/
+.verify/unlock
