@@ -21,4 +21,4 @@ the owner approves it once; after that the agent does not come back with questio
    the work starts is checking nothing.
 5. Show the owner the contract and wait for their yes. A change to the contract later goes back to the owner.
 
-Then build, and finish with the `verify-loop:ship-goal` skill.
+Then build, and finish with the `verify:ship-goal` skill.

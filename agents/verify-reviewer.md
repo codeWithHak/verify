@@ -1,6 +1,6 @@
 ---
 name: verify-reviewer
-description: Reviews a diff with fresh context before a pull request, in a repo set up with verify-loop. Use from the ship-goal skill, or whenever a change above low risk needs its review. Give it the folder, the base ref and the goal's done contract path, never your own conclusions.
+description: Reviews a diff with fresh context before a pull request, in a repo set up with the verify plugin. Use from the ship-goal skill, or whenever a change above low risk needs its review. Give it the folder, the base ref and the goal's done contract path, never your own conclusions.
 tools: Read, Grep, Glob, Bash
 ---
 

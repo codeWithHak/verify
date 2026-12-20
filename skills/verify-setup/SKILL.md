@@ -1,6 +1,6 @@
 ---
 name: verify-setup
-description: Fit the verify-loop plugin to a repo, once. Writes .verify/ (config, risk tiers, checklist, templates), REVIEW.md, the CLAUDE.md block, the CI evidence job, and the repo's own verify skill with its first journeys. Use when a repo has no .verify/config.json and its owner wants the verification loop there.
+description: Fit the verify plugin to a repo, once. Writes .verify/ (config, risk tiers, checklist, templates), REVIEW.md, the CLAUDE.md block, the CI evidence job, and the repo's own verify skill with its first journeys. Use when a repo has no .verify/config.json and its owner wants the verification loop there.
 ---
 
 # Set up the verification loop in a repo
@@ -82,6 +82,6 @@ Write `.claude/skills/verify-<repo>/SKILL.md` from `templates/verify-skill.md`. 
   VERIFY_MODE=enforce CLAUDE_PROJECT_DIR=$PWD node ${CLAUDE_PLUGIN_ROOT}/hooks/protect.mjs; echo $?`. Do the same
   for a commit with no `Verified:` line (`commit-gate.mjs`). Exit 0 here means the hooks are not active.
 - Run the new journeys. Run `node .verify/check-evidence.mjs origin/<default branch>` on the branch.
-- Start `verify-loop:verify-reviewer` on the branch. Fix every Important finding.
+- Start `verify:verify-reviewer` on the branch. Fix every Important finding.
 - Write the evidence report for the setup itself, commit with a `Verified:` line, push, open the pull request.
 - Tell the owner: what is checked now, what is not, and the switch to `enforce` after the first goal.

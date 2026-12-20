@@ -1,9 +1,9 @@
 {
-  "name": "verify-loop",
+  "name": "verify",
   "owner": { "name": "codeWithHak" },
   "plugins": [
     {
-      "name": "verify-loop",
+      "name": "verify",
       "source": "./",
       "description": "Blocking verification hooks, risk tiers, done contracts, evidence, a fresh-context reviewer and a setup skill."
     }

@@ -1,4 +1,4 @@
-# verify-loop
+# verify
 
 A verification loop for coding agents, as a Claude Code plugin. It lets you hand an agent a whole goal and get back
 a change that proves itself: checks that block, a fresh-context review that cannot be skipped, and an evidence
@@ -13,8 +13,8 @@ brings the enforcement.
 ```
 claude plugin marketplace add cursor/plugins          # pstack, once per machine
 claude plugin install pstack@cursor-plugins
-claude plugin marketplace add codeWithHak/verify-loop  # this plugin (a private repo: needs GitHub access)
-claude plugin install verify-loop@verify-loop
+claude plugin marketplace add codeWithHak/verify  # this plugin (a private repo: needs GitHub access)
+claude plugin install verify@verify
 ```
 
 Then, in each repo: open Claude Code there and say "set up the verification loop" (the `verify-setup` skill). It

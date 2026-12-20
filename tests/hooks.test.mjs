@@ -190,7 +190,7 @@ describe("review-nudge", () => {
 
   it("tells the orchestrator to start the reviewer a builder could not", () => {
     const out = after("general-purpose", "Built it.\nREVIEW NEEDED: ../wt-plans origin/main\n").out;
-    expect(JSON.parse(out).hookSpecificOutput.additionalContext).toContain("verify-loop:verify-reviewer agent on ../wt-plans: base ref origin/main");
+    expect(JSON.parse(out).hookSpecificOutput.additionalContext).toContain("verify:verify-reviewer agent on ../wt-plans: base ref origin/main");
   });
   it("stays quiet otherwise", () => {
     expect(after("general-purpose", "Built it.").out).toBe("");

@@ -1,4 +1,4 @@
-// Shared helpers for the verify-loop hooks. The plugin's hooks act only in a repo that has `.verify/config.json`
+// Shared helpers for the verify plugin hooks. The plugin's hooks act only in a repo that has `.verify/config.json`
 // (written by the verify-setup skill), and step aside for a repo that still carries its own `.verify/hooks/`.
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";

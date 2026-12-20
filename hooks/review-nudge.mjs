@@ -12,7 +12,7 @@ const asks = [...text.replaceAll("\\n", "\n").matchAll(/REVIEW NEEDED:\s*([^\s"\
 if (asks.length === 0) process.exit(0);
 
 log("reviewNudge", { asks });
-const lines = asks.map((a) => `- Start the verify-loop:verify-reviewer agent on ${a.dir}: base ref ${a.base}, plus the goal's done contract path. Nothing else.`);
+const lines = asks.map((a) => `- Start the verify:verify-reviewer agent on ${a.dir}: base ref ${a.base}, plus the goal's done contract path. Nothing else.`);
 process.stdout.write(
   JSON.stringify({
     hookSpecificOutput: {

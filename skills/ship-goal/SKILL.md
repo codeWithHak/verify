@@ -1,6 +1,6 @@
 ---
 name: ship-goal
-description: Take a finished change through the whole verification loop to a pull request, with proof, in a repo set up with verify-loop. Use when the code for a goal is written and before saying it is done, fixed or ready.
+description: Take a finished change through the whole verification loop to a pull request, with proof, in a repo set up with the verify plugin. Use when the code for a goal is written and before saying it is done, fixed or ready.
 ---
 
 # Ship a goal
@@ -14,7 +14,7 @@ same stage: stop and tell the owner (`owner` in `.verify/config.json`) what fail
 | 2. Fast checks | The commands under "checks" in `.verify/config.json`, and any CLAUDE.md adds | Each command and its result line |
 | 3. Run it | The repo's own verify skill (`.claude/skills/verify-*`): the journeys, plus a new journey for new behavior | "N passed", screenshots for a visual change |
 | 4. Break it | Break the new behavior on purpose, see the check go red, restore | What you broke and which check failed |
-| 5. Review | Start the `verify-loop:verify-reviewer` agent with the base ref and the contract path only. It saves its report in `.verify/reviews/` | Its findings; fix or answer every Important one |
+| 5. Review | Start the `verify:verify-reviewer` agent with the base ref and the contract path only. It saves its report in `.verify/reviews/` | Its findings; fix or answer every Important one |
 | 6. Evidence | `.verify/evidence/<date>-<goal>.md` from the template (not for low risk) | The file |
 | 7. Pull request | Commit with a `Verified:` line, push, open the pull request | The link |
 
