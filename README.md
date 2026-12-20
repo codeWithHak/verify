@@ -52,3 +52,5 @@ npm test    # node --test, no dependencies: each hook fed the JSON Claude Code s
 - A file in `.verify/reviews/` proves a review was saved, not who wrote it.
 - The hooks are tested with the JSON Claude Code documents for hooks; the Agent tool's response, read by
   `review-nudge`, is matched loosely.
+- A config below the git top (one package of a monorepo) is found, and `protect` judges paths from there, but the
+  fast checks match `when` against paths from the git top. Put `.verify/` at the git top.

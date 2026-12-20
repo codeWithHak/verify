@@ -97,8 +97,15 @@ describe("protect", () => {
       "echo $(sed -i s/a/b/ e2e/home.spec.ts)",
       "echo x >| e2e/home.spec.ts",
       "sed --in-place s/a/b/ e2e/home.spec.ts",
+      "mv .verify/config.json /tmp/x.json",
     ];
     for (const command of refused) expect([command, bash(command).code]).toEqual([command, 2]);
+  });
+  it("refuses Python and Jest forms of a skip or a fixed wait", () => {
+    for (const line of ["page.wait_for_timeout(500)", "time.sleep(2)", "pytestmark = pytest.mark.skip", "pytest.xfail('x')", "test.skip.each([1])('a', () => {})"]) {
+      const r = run("protect.mjs", { tool_name: "Write", tool_input: { file_path: join(repo, "e2e/new_test.py"), content: line } });
+      expect([line, r.code]).toEqual([line, 2]);
+    }
   });
   it("lets the shell add a new fixture and save prose that names a protected file", () => {
     expect(bash("cp /tmp/logo.png e2e/fixtures/logo.png").code).toBe(0);
@@ -196,8 +203,18 @@ describe("setup", () => {
     rmSync(join(repo, ".verify/config.json"));
     expect(run("protect.mjs", { tool_name: "Bash", tool_input: { command: "touch .verify/unlock" } }).code).toBe(0);
   });
-  it("steps aside for a repo that keeps its own hooks", () => {
+  it("steps aside only for a repo whose settings wire its own hooks", () => {
     write(".verify/hooks/lib.mjs", "");
+    expect(run("protect.mjs", { tool_name: "Bash", tool_input: { command: "touch .verify/unlock" } }).code).toBe(2);
+    write(".claude/settings.json", '{"hooks":{"Stop":[{"hooks":[{"command":"node .verify/hooks/fast-checks.mjs"}]}]}}');
     expect(run("protect.mjs", { tool_name: "Bash", tool_input: { command: "touch .verify/unlock" } }).code).toBe(0);
+  });
+  it("finds a config in the project folder below the git top", () => {
+    write("app/.verify/config.json", JSON.stringify({ modes: { protect: "enforce" }, protected: [".verify/config.json"] }));
+    const env = { ...process.env, CLAUDE_PROJECT_DIR: join(repo, "app") };
+    delete env.VERIFY_MODE;
+    const payload = { tool_name: "Write", cwd: join(repo, "app"), tool_input: { file_path: join(repo, "app/.verify/config.json"), content: "{}" } };
+    const r = spawnSync("node", [join(HOOKS, "protect.mjs")], { input: JSON.stringify(payload), encoding: "utf8", env });
+    expect(r.status).toBe(2);
   });
 });

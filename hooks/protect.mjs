@@ -11,7 +11,7 @@ const { tool_name: toolName = "", tool_input: tool = {}, cwd = ROOT } = input();
 const unlockPath = join(ROOT, ".verify/unlock");
 const unlocked = existsSync(unlockPath) && statSync(unlockPath).isFile();
 // A journey line that switches a check off or waits a fixed time. `weakens` in config.json replaces the default.
-const WEAKENS = new RegExp(config.weakens ?? String.raw`\.(skip|only|fixme|todo)\(|\btest\.fail\(|waitForTimeout\(|@pytest\.mark\.(skip|xfail)|pytest\.skip\(|\bxit\(|\bxdescribe\(`);
+const WEAKENS = new RegExp(config.weakens ?? String.raw`\.(skip|only|fixme|todo)\(|\btest\.fail\(|waitForTimeout\(|wait_for_timeout\(|time\.sleep\(|pytest\.mark\.(skip|xfail)\b|pytest\.(skip|xfail)\(|\.skip\.each\(|\bxit\(|\bxdescribe\(`);
 const why = `If the check itself is wrong, stop and tell ${OWNER} what is wrong and why. They unlock with \`touch .verify/unlock\` in their own terminal.`;
 const isProtected = (path) => matches(path, config.protected) || config.protected.some((p) => p.endsWith("/") && `${path}/` === p);
 

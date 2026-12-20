@@ -30,10 +30,26 @@ const START = process.env.CLAUDE_PROJECT_DIR || input().cwd || process.cwd();
 /** The top folder of the copy of the repo that holds `dir`, or null when `dir` is in no repo. */
 export const top = (dir) => (existsSync(dir) ? sh("git rev-parse --show-toplevel", dir).out.trim() || null : null);
 
-export const ROOT = top(START) ?? START;
+/** The folder that holds `.verify/config.json`: the project folder or the nearest one above it in the repo. */
+function findRoot() {
+  const stop = top(START) ?? START;
+  for (let dir = resolve(START); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, ".verify/config.json"))) return dir;
+    if (dir === stop || dirname(dir) === dir) return stop;
+  }
+}
+export const ROOT = findRoot();
 const configPath = join(ROOT, ".verify/config.json");
-/** No config: this repo has not run verify-setup. A repo with its own hooks keeps them. Either way, do nothing. */
-if (!existsSync(configPath) || existsSync(join(ROOT, ".verify/hooks/lib.mjs"))) process.exit(0);
+/** The repo wires its own `.verify/hooks/` in `.claude/settings.json` (an older, repo-local loop): it keeps them. */
+function ownHooks() {
+  try {
+    return readFileSync(join(ROOT, ".claude/settings.json"), "utf8").includes(".verify/hooks/");
+  } catch {
+    return false;
+  }
+}
+/** No config: this repo has not run verify-setup. Either way, do nothing. */
+if (!existsSync(configPath) || ownHooks()) process.exit(0);
 export const config = JSON.parse(readFileSync(configPath, "utf8"));
 export const OWNER = config.owner || "the repo owner";
 
@@ -49,7 +65,9 @@ export function rel(path, cwd = ROOT) {
   const abs = resolve(cwd, path);
   let near = dirname(abs);
   while (!existsSync(near) && dirname(near) !== near) near = dirname(near);
-  return relative(top(near) ?? ROOT, abs).replaceAll("\\", "/");
+  // A config below the git top (a monorepo package) makes paths relative to that package, in a worktree too.
+  const offset = relative(top(ROOT) ?? ROOT, ROOT);
+  return relative(join(top(near) ?? ROOT, offset), abs).replaceAll("\\", "/");
 }
 
 /** A shell command split into its commands, each with its words and the folder it runs in (`cd` carries over). */

@@ -16,8 +16,9 @@ const isLowRisk = (path, rules) => rules.some((r) => (r.startsWith("*") ? path.e
 const changed = execFileSync("git", ["diff", "--name-only", "--diff-filter=d", `${base}...HEAD`], { encoding: "utf8" })
   .split("\n")
   .filter(Boolean);
-const risky = changed.filter((p) => !isLowRisk(p, config.lowRisk ?? []));
-const inFolder = (dir) => changed.filter((p) => p.startsWith(dir) && !p.endsWith("TEMPLATE.md"));
+// A protected file (REVIEW.md, the checklist) is never low risk, even when it is a *.md file.
+const risky = changed.filter((p) => !isLowRisk(p, config.lowRisk ?? []) || isLowRisk(p, config.protected ?? []));
+const inFolder = (dir) => changed.filter((p) => p.startsWith(dir) && !/(TEMPLATE|README)\.md$/.test(p));
 const evidence = inFolder(".verify/evidence/");
 const reviews = inFolder(".verify/reviews/");
 

@@ -23,6 +23,6 @@ one above truly cannot. This is the correction ladder from pstack's `correct` sk
    | Prose | One entry in the repo's lessons file | Only when nothing above can hold it |
 
 4. **Prove the new check**: it fails on the old code and passes on the fix.
-5. **Prune**: if the new check makes an older lesson or checklist item unnecessary, remove that one. the lessons file
+5. **Prune**: if the new check makes an older lesson or checklist item unnecessary, remove that one. The lessons file
    stays short.
 6. Say in the evidence report which rung you chose and why not the one above it.

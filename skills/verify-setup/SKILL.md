@@ -26,11 +26,14 @@ Show the owner the audit in a few lines and name what you will build, then go on
 
 ## 2. Config and tiers
 
-- Copy `templates/config.json` to `.verify/config.json`. Set `owner`; one entry under `checks` per part of the
+- Copy `templates/config.json` to `.verify/config.json` **at the git top level** (the hooks look there and in the
+  project folder). Set `owner`; one entry under `checks` per part of the
   repo (`when` = its folders, `run` = its fast checks chained with `&&`, `cwd` if it lives in a subfolder,
   `needs`/`setup` when a fresh worktree must install first). Keep each check under a few minutes.
-- `protected`: the journeys folder, `.verify/` config files, `REVIEW.md`, CI workflows, `.claude/settings.json`.
+- `protected`: the journeys folder, `.verify/hooks/`, `.verify/` config files, `REVIEW.md`, CI workflows, `.claude/settings.json`.
   `growOnly`: the journeys folder. `lowRisk`: docs and `*.md` unless the repo deploys from them.
+- `lowRisk` never covers a protected file: `check-evidence.mjs` treats `REVIEW.md` and the checklist as above low
+  risk even though they are `*.md`.
 - If the repo's tests are not JavaScript or Python, set `weakens` to a regex for that stack's skip and only marks.
 - **Start with every hook in `observe`** (the template does), except `reviewNudge`. They switch to `enforce` after
   the first real goal has run through the loop and `.verify/log/hooks.jsonl` shows no wrong block.
@@ -42,8 +45,11 @@ Show the owner the audit in a few lines and name what you will build, then go on
   `.verify/reviews/` with a one-line `README.md`. Add `templates/gitignore.txt` to `.gitignore`.
 - Copy `templates/REVIEW.md` to `REVIEW.md` and write its "Failure here looks like" line from the audit.
 
-## 3. CLAUDE.md and CI
+## 3. Settings, CLAUDE.md and CI
 
+- Merge `templates/settings.json` into `.claude/settings.json`, so every session in this repo (a teammate, a
+  fresh machine, a cloud session) loads pstack and this plugin. Without it the hooks run only where someone
+  installed the plugin by hand.
 - Add `templates/claude-md-block.md` to CLAUDE.md (fill `OWNER_NAME` and `VERIFY_SKILL`). Keep the repo's own rules.
 - Add the job in `templates/ci-evidence.yml` to the pull request workflow. If CI does not yet run a check that the
   audit found, add it; CI is the backstop for anything the hooks miss.
@@ -69,8 +75,12 @@ Write `.claude/skills/verify-<repo>/SKILL.md` from `templates/verify-skill.md`. 
 
 ## 5. Prove the setup, then hand over
 
-- Run every check in `config.json` once through the hook: `echo '{}' | CLAUDE_PROJECT_DIR=$PWD node
-  ${CLAUDE_PLUGIN_ROOT}/hooks/fast-checks.mjs` and read `.verify/log/hooks.jsonl`.
+- Run every `checks.*.run` command by hand, in its `cwd`, and paste each result. (The Stop hook runs only the
+  checks whose `when` folders changed, so a setup branch alone runs none.)
+- Prove each hook fires: feed it a payload it must refuse, with `VERIFY_MODE=enforce`, and expect exit 2. For
+  example `echo '{"tool_name":"Write","tool_input":{"file_path":"'$PWD'/.verify/config.json","content":"{}"}}' |
+  VERIFY_MODE=enforce CLAUDE_PROJECT_DIR=$PWD node ${CLAUDE_PLUGIN_ROOT}/hooks/protect.mjs; echo $?`. Do the same
+  for a commit with no `Verified:` line (`commit-gate.mjs`). Exit 0 here means the hooks are not active.
 - Run the new journeys. Run `node .verify/check-evidence.mjs origin/<default branch>` on the branch.
 - Start `verify-loop:verify-reviewer` on the branch. Fix every Important finding.
 - Write the evidence report for the setup itself, commit with a `Verified:` line, push, open the pull request.

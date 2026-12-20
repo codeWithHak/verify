@@ -1,0 +1,7 @@
+{
+  "extraKnownMarketplaces": {
+    "cursor-plugins": { "source": { "source": "github", "repo": "cursor/plugins" } },
+    "verify-loop": { "source": { "source": "github", "repo": "codeWithHak/verify-loop" } }
+  },
+  "enabledPlugins": { "pstack@cursor-plugins": true, "verify-loop@verify-loop": true }
+}

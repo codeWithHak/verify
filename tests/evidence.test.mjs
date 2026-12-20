@@ -25,7 +25,7 @@ const check = () => {
 beforeEach(() => {
   repo = mkdtempSync(join(tmpdir(), "evidence-"));
   cpSync(SCRIPT, join(repo, "check-evidence.mjs"));
-  write(".verify/config.json", JSON.stringify({ modes: { evidence: "enforce" }, lowRisk: ["docs/", "*.md"] }));
+  write(".verify/config.json", JSON.stringify({ modes: { evidence: "enforce" }, lowRisk: ["docs/", "*.md"], protected: ["REVIEW.md"] }));
   git("init", "-q", "-b", "main");
   git("add", ".");
   git("commit", "-qm", "start");
@@ -50,4 +50,14 @@ it("passes a code change with evidence and a review", () => {
   write(".verify/evidence/2026-12-20-a.md");
   write(".verify/reviews/2026-12-20-a.md");
   expect(check().status).toBe(0);
+});
+it("does not count a README in .verify/reviews/ as a review", () => {
+  write("lib/a.ts");
+  write(".verify/evidence/2026-12-20-a.md");
+  write(".verify/reviews/README.md");
+  expect(check().status).toBe(1);
+});
+it("treats a protected *.md file as above low risk", () => {
+  write("REVIEW.md");
+  expect(check().status).toBe(1);
 });

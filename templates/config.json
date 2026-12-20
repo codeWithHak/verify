@@ -1,9 +1,16 @@
 {
   "owner": "OWNER_NAME",
-  "modes": { "protect": "observe", "fastChecks": "observe", "commitGate": "observe", "reviewNudge": "enforce", "evidence": "observe" },
+  "modes": {
+    "protect": "observe",
+    "fastChecks": "observe",
+    "commitGate": "observe",
+    "reviewNudge": "enforce",
+    "evidence": "observe"
+  },
   "maxRounds": 3,
   "protected": [
     "JOURNEYS_DIR/",
+    ".verify/hooks/",
     ".verify/config.json",
     ".verify/checklist.md",
     ".verify/risk-tiers.md",
@@ -12,11 +19,18 @@
     ".github/workflows/",
     ".claude/settings.json"
   ],
-  "growOnly": ["JOURNEYS_DIR/"],
-  "lowRisk": ["docs/", "*.md"],
+  "growOnly": [
+    "JOURNEYS_DIR/"
+  ],
+  "lowRisk": [
+    "docs/",
+    "*.md"
+  ],
   "checks": {
     "CHECK_NAME": {
-      "when": ["src/"],
+      "when": [
+        "src/"
+      ],
       "needs": "node_modules",
       "setup": "npm ci",
       "run": "npm run lint && npm test"

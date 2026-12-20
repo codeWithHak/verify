@@ -117,7 +117,8 @@ export function writeTargets(words) {
     }
     const plain = rest.filter((w) => !w.startsWith("-"));
     if (["sed", "perl"].includes(name) && !rest.some((w) => /^-\w*i|^--in-place/.test(w))) continue;
-    if (["cp", "mv", "install", "ln", "rsync"].includes(name)) add(plain.at(-1));
+    if (["cp", "install", "ln", "rsync"].includes(name)) add(plain.at(-1));
+    else if (name === "mv") plain.forEach((w) => add(w)); // moving a file away removes it
     else plain.forEach((w) => add(w, name === "mkdir"));
   }
   return out;

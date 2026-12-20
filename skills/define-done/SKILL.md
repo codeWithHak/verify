@@ -6,7 +6,7 @@ description: Turn a goal from the owner into a done contract before any code is 
 # Define done
 
 A goal becomes work an agent can finish alone only when "done" is written down first. The contract is short and
-The owner approves it once; after that the agent does not come back with questions the contract answers.
+the owner approves it once; after that the agent does not come back with questions the contract answers.
 
 1. Read `.verify/risk-tiers.md` and name the tier. Low risk needs no contract: say so and start.
 2. Read what bears on the goal: the repo's lessons and decisions (CLAUDE.md names where they live), and the rows of
@@ -19,6 +19,6 @@ The owner approves it once; after that the agent does not come back with questio
    - What cannot be checked here and needs the owner on a live system.
 4. Write the failing journey or test for each acceptance check now, and watch it fail. A check that passes before
    the work starts is checking nothing.
-5. Show the owner the contract and wait for their yes. A change to the contract later goes back to him.
+5. Show the owner the contract and wait for their yes. A change to the contract later goes back to the owner.
 
 Then build, and finish with the `verify-loop:ship-goal` skill.
